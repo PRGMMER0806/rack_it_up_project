@@ -2,6 +2,9 @@ services:
   - type: web
     name: vidya-vinodah
     runtime: docker
+    plan: free
+    region: singapore
+    branch: codex/vidya-vinodah-deploy
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /api/health

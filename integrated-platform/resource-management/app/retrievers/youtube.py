@@ -151,7 +151,9 @@ class YouTubeRetriever:
         queries: list[str],
     ) -> list[ResourceCandidate]:
         seen_ids: list[str] = []
-        for query in queries[:2]:
+        # A single search per shelf keeps the daily YouTube search quota from
+        # being consumed too quickly when several modules load together.
+        for query in queries[:1]:
             items = await self._search(
                 client,
                 {
@@ -226,7 +228,7 @@ class YouTubeRetriever:
         queries: list[str],
     ) -> list[ResourceCandidate]:
         seen_ids: list[str] = []
-        for query in queries[:2]:
+        for query in queries[:1]:
             items = await self._search(
                 client,
                 {
@@ -282,7 +284,7 @@ class YouTubeRetriever:
         queries: list[str],
     ) -> list[ResourceCandidate]:
         seen_ids: list[str] = []
-        for query in queries[:2]:
+        for query in queries[:1]:
             items = await self._search(
                 client,
                 {

@@ -32,7 +32,25 @@ def parse_api_keys(*raw_values: str | list[str]) -> list[str]:
 
 
 def format_exception(exc: Exception) -> str:
-    """Format an exception reliably while redacting any API key query parameters."""
+    """Format provider errors without leaking API keys; include safe HTTP reason details."""
     msg = _SECRET_PARAM_RE.sub(r"\1[REDACTED]", str(exc).strip())
+    response = getattr(exc, "response", None)
+    if response is not None:
+        try:
+            payload = response.json()
+        except Exception:  # noqa: BLE001
+            payload = None
+        api_error = payload.get("error") if isinstance(payload, dict) else None
+        if isinstance(api_error, dict):
+            reasons = [
+                str(item.get("reason"))
+                for item in api_error.get("errors", [])
+                if isinstance(item, dict) and item.get("reason")
+            ]
+            detail = str(api_error.get("message") or "").strip()
+            safe_parts = list(dict.fromkeys([*reasons, detail]))
+            if safe_parts:
+                status = getattr(response, "status_code", "HTTP error")
+                msg = f"HTTP {status}: {' — '.join(safe_parts)}"
     name = type(exc).__name__
-    return f"{name}: {msg}" if msg else name
+    return f"{name}: {msg[:500]}" if msg else name

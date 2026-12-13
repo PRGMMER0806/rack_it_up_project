@@ -1,0 +1,15 @@
+# Local Wrangler secret variables (copy to .dev.vars for local dev; never commit .dev.vars)
+# All keys below are OPTIONAL: LuminaGraph runs completely end-to-end with the built-in
+# deterministic pedagogical engine when no API key is configured.
+
+# Provider selection: "auto" | "gemini" | "openai" | "deterministic"
+TUTOR_PROVIDER=auto
+
+# Optional Google Gemini API key (used when TUTOR_PROVIDER is "auto" or "gemini")
+# GEMINI_API_KEY=
+
+# Optional OpenAI API key (used when TUTOR_PROVIDER is "auto" or "openai")
+# OPENAI_API_KEY=
+
+# Optional model override (e.g. gemini-2.5-flash or gpt-4o-mini)
+# DEFAULT_AI_MODEL=gemini-2.5-flash

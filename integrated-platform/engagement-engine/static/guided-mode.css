@@ -1,0 +1,74 @@
+html.guided-activity .topbar,
+html.guided-activity .intro,
+html.guided-activity #layer-tabs,
+html.guided-activity footer,
+html.guided-activity .activity-tabs,
+html.guided-activity .analysis-tabs,
+html.guided-activity .design-tabs,
+html.guided-activity .research-tabs,
+html.guided-activity .listener-topic {
+  display: none !important;
+}
+
+html.guided-activity main,
+html.guided-game main {
+  width: min(100% - 28px, 1100px);
+  margin: 0 auto;
+}
+
+html.guided-activity .learning-area {
+  margin-top: 0;
+  padding-top: 14px;
+}
+
+html.guided-activity .privacy-note {
+  margin-top: 0;
+}
+
+html.guided-game .topbar,
+html.guided-game .intro,
+html.guided-game #layer-tabs,
+html.guided-game .setup,
+html.guided-game footer,
+html.guided-game .game-tabs,
+html.guided-game #new-set {
+  display: none !important;
+}
+
+html.guided-game .game-area {
+  display: block !important;
+  margin: 0 auto;
+  padding-top: 8px;
+}
+
+html.guided-game .game-title-row {
+  margin-bottom: 12px;
+}
+
+html.guided-game .game-title-row .eyebrow {
+  display: none;
+}
+
+html.guided-game .play-panel {
+  min-height: 54vh;
+}
+
+html.guided-recall .topbar,
+html.guided-recall .intro,
+html.guided-recall .setup,
+html.guided-recall .game-tabs,
+html.guided-recall #new-set,
+html.guided-recall footer {
+  display: none !important;
+}
+
+html.guided-recall .game-area {
+  display: block !important;
+  margin: 0 auto;
+  padding-top: 8px;
+}
+
+html.guided-recall main {
+  width: min(100% - 28px, 1100px);
+  margin: 0 auto;
+}

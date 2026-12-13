@@ -1,0 +1,24 @@
+{
+  "name": "Vidya Vinodah",
+  "short_name": "Vidya Vinodah",
+  "description": "Learn, play, and grow with topic-based learning journeys.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080b14",
+  "theme_color": "#080b14",
+  "icons": [
+    {
+      "src": "/static/assets/vidya-vinodah-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/assets/vidya-vinodah-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

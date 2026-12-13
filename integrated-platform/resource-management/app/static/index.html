@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rack It Up — AI Agent Test Console</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+    h1 { font-size: 1.35rem; margin: 0; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin: 4px 0 0; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+    .badge.ok { border-color: var(--ok); color: #86efac; }
+    .badge.warn { border-color: var(--warn); color: #fde68a; }
+    .badge.err { border-color: var(--err); color: #fca5a5; }
+    .search-box {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 1rem;
+    }
+    button {
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #082f49;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    .samples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      align-items: center;
+    }
+    .chip {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.82rem;
+    }
+    .overview-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 14px;
+    }
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #020617;
+    }
+    .card-title {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+    .card-title:hover { text-decoration: underline; }
+    .meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+    .pill.fun { border-color: #ec4899; color: #f9a8d4; }
+    .why {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      border-left: 3px solid var(--accent);
+      padding-left: 8px;
+    }
+    details {
+      margin-top: 24px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    pre {
+      overflow-x: auto;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin: 10px 0 0;
+    }
+    .empty { color: var(--muted); padding: 24px; text-align: center; border: 1px dashed var(--border); border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Rack It Up — AI Agent Test Console (Phase 1)</h1>
+        <p class="subtitle">Tests real-world discovery, strict relevance filtering, and 6-category grouping.</p>
+      </div>
+      <div id="healthBadge" class="badge">Checking API keys...</div>
+    </header>
+
+    <form id="curateForm" class="search-box">
+      <input id="topicInput" type="text" placeholder="Enter a learning topic (e.g., Transformers in Deep Learning)..." required />
+      <button id="submitBtn" type="submit">Curate Topic</button>
+      <button id="refreshBtn" type="button" class="tab-btn">Force Refresh</button>
+    </form>
+
+    <div id="recentRow" class="samples" style="display:none; margin-bottom:10px;">
+      <span>Recent 3 (cached):</span>
+      <span id="recentChips" style="display:inline-flex; flex-wrap:wrap; gap:8px;"></span>
+    </div>
+
+    <div class="samples">
+      <span>Quick topics:</span>
+      <button type="button" class="chip" data-topic="Transformers in Deep Learning">Transformers in Deep Learning</button>
+      <button type="button" class="chip" data-topic="Quantum Computing">Quantum Computing</button>
+      <button type="button" class="chip" data-topic="Operating Systems Virtual Memory">Operating Systems Virtual Memory</button>
+    </div>
+
+    <div id="resultsRoot"></div>
+  </div>
+
+  <script>
+    const healthBadge = document.getElementById("healthBadge");
+    const form = document.getElementById("curateForm");
+    const topicInput = document.getElementById("topicInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const recentRow = document.getElementById("recentRow");
+    const recentChips = document.getElementById("recentChips");
+    const resultsRoot = document.getElementById("resultsRoot");
+
+    let currentData = null;
+    let activeCategory = null;
+
+    function renderRecentChips(topics) {
+      if (!Array.isArray(topics) || topics.length === 0) {
+        recentRow.style.display = "none";
+        recentChips.innerHTML = "";
+        return;
+      }
+      recentRow.style.display = "flex";
+      recentChips.innerHTML = topics.map(t =>
+        `<button type="button" class="chip recent-chip" data-topic="${escapeHtml(t)}">${escapeHtml(t)}</button>`
+      ).join("");
+      recentChips.querySelectorAll(".recent-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          topicInput.value = btn.dataset.topic;
+          runCurate(btn.dataset.topic, false);
+        });
+      });
+    }
+
+    async function refreshRecentTopics() {
+      try {
+        const res = await fetch("/recent");
+        if (res.ok) {
+          const data = await res.json();
+          renderRecentChips(data.recent_topics);
+        }
+      } catch {}
+    }
+
+    async function loadHealth() {
+      try {
+        const res = await fetch("/health");
+        const data = await res.json();
+        const counts = data.key_counts || {};
+        const countLabel = `G:${counts.GEMINI_API_KEY ?? 0} · YT:${counts.YOUTUBE_API_KEY ?? 0} · T:${counts.TAVILY_API_KEY ?? 0}`;
+        if (data.ready) {
+          healthBadge.className = "badge ok";
+          healthBadge.textContent = `Keys Ready (${data.gemini_model}) · ${countLabel}`;
+        } else {
+          healthBadge.className = "badge warn";
+          healthBadge.textContent = `Missing: ${data.missing_keys.join(", ")} · ${countLabel}`;
+        }
+        renderRecentChips(data.recent_topics);
+      } catch {
+        healthBadge.className = "badge err";
+        healthBadge.textContent = "Server unreachable";
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text ?? "";
+      return div.innerHTML;
+    }
+
+    function renderResults(data) {
+      currentData = data;
+      if (!activeCategory && data.shelves.length > 0) {
+        const firstNonEmpty = data.shelves.find(s => s.items.length > 0);
+        activeCategory = (firstNonEmpty || data.shelves[0]).category;
+      }
+
+      const cacheBadge = data.from_cache
+        ? `<span class="badge ok">Cached (Instant)</span>`
+        : `<span class="badge">Live Fetch</span>`;
+
+      const statusHtml = data.sources_status.map(s => {
+        const cls = !s.ok ? "err" : (s.error ? "warn" : "ok");
+        const detail = s.ok
+          ? (s.error ? `${s.fetched_count} fetched (${s.error})` : `${s.fetched_count} fetched`)
+          : (s.error || "failed");
+        return `<span class="badge ${cls}">${escapeHtml(s.source)}: ${escapeHtml(detail)}</span>`;
+      }).join("");
+
+      const tabsHtml = data.shelves.map(shelf => {
+        const active = shelf.category === activeCategory ? "active" : "";
+        return `<button type="button" class="tab-btn ${active}" data-cat="${shelf.category}">${escapeHtml(shelf.label)} (${shelf.items.length})</button>`;
+      }).join("");
+
+      const shelf = data.shelves.find(s => s.category === activeCategory) || data.shelves[0];
+      let itemsHtml = `<div class="empty">No strictly relevant items passed the filter for <strong>${escapeHtml(shelf.label)}</strong>.</div>`;
+      if (shelf.items.length > 0) {
+        itemsHtml = `<div class="grid">${shelf.items.map(item => `
+          <article class="card">
+            ${item.thumbnail ? `<img src="${escapeHtml(item.thumbnail)}" alt="" loading="lazy" />` : ""}
+            <a class="card-title" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
+            <div class="meta">
+              <span class="pill">${escapeHtml(item.source)}</span>
+              ${item.author ? `<span class="pill">${escapeHtml(item.author)}</span>` : ""}
+              ${item.duration ? `<span class="pill">${escapeHtml(item.duration)}</span>` : ""}
+              <span class="pill">Score: ${item.relevance_score.toFixed(2)}</span>
+              ${item.is_fun_short ? `<span class="pill fun">Fun Short</span>` : ""}
+            </div>
+            <div style="font-size:0.88rem;">${escapeHtml(item.summary)}</div>
+            <div class="why"><strong>Why relevant:</strong> ${escapeHtml(item.relevance_note)}</div>
+          </article>
+        `).join("")}</div>`;
+      }
+
+      resultsRoot.innerHTML = `
+        <section class="overview-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <div><strong>Topic:</strong> ${escapeHtml(data.topic)} &middot; <strong>Total Approved:</strong> ${data.total_items}</div>
+            ${cacheBadge}
+          </div>
+          <p style="margin:6px 0 0; color:#cbd5e1;">${escapeHtml(data.topic_overview)}</p>
+          <div class="status-row">${statusHtml}</div>
+        </section>
+        <div class="tabs">${tabsHtml}</div>
+        <p style="color:var(--muted); margin:0 0 12px; font-size:0.9rem;">${escapeHtml(shelf.description)}</p>
+        ${itemsHtml}
+        <details>
+          <summary style="cursor:pointer; font-weight:600;">Raw Agent JSON Output</summary>
+          <pre>${escapeHtml(JSON.stringify(data, null, 2))}</pre>
+        </details>
+      `;
+
+      resultsRoot.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderResults(currentData);
+        });
+      });
+    }
+
+    async function runCurate(topic, forceRefresh = false) {
+      submitBtn.disabled = true;
+      refreshBtn.disabled = true;
+      submitBtn.textContent = forceRefresh ? "Refreshing..." : "Curating...";
+      resultsRoot.innerHTML = `<div class="overview-card">${forceRefresh ? "Force-refreshing live sources" : "Checking Recent-3 cache & running agent"} for <strong>${escapeHtml(topic)}</strong>...</div>`;
+      activeCategory = null;
+      try {
+        const res = await fetch("/curate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ topic, refresh: forceRefresh }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          resultsRoot.innerHTML = `<div class="empty">Error: ${escapeHtml(JSON.stringify(data))}</div>`;
+          return;
+        }
+        renderResults(data);
+        refreshRecentTopics();
+      } catch (err) {
+        resultsRoot.innerHTML = `<div class="empty">Request failed: ${escapeHtml(err.message)}</div>`;
+      } finally {
+        submitBtn.disabled = false;
+        refreshBtn.disabled = false;
+        submitBtn.textContent = "Curate Topic";
+      }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const topic = topicInput.value.trim();
+      if (topic) runCurate(topic, false);
+    });
+
+    refreshBtn.addEventListener("click", () => {
+      const topic = topicInput.value.trim();
+      if (topic) runCurate(topic, true);
+    });
+
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        topicInput.value = chip.dataset.topic;
+        runCurate(chip.dataset.topic, false);
+      });
+    });
+
+    loadHealth();
+  </script>
+</body>
+</html>

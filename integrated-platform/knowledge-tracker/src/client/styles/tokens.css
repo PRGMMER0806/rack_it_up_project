@@ -1,0 +1,115 @@
+:root {
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+
+  /* Warm scholarly studio palette with WCAG AA+ contrast */
+  --bg-canvas: #f6f4ee;
+  --bg-surface: #ffffff;
+  --bg-subtle: #efece3;
+  --bg-muted: #e6e2d6;
+
+  --ink-primary: #171b26;
+  --ink-secondary: #434a5e;
+  --ink-muted: #5c647a;
+
+  --border-subtle: #dcd6c8;
+  --border-strong: #b9b19e;
+
+  --brand-primary: #3640d6;
+  --brand-primary-hover: #2931b3;
+  --brand-soft: #ebeefe;
+
+  --mastered: #0c7c5d;
+  --mastered-bg: #e5f6f0;
+  --developing: #2a5cc7;
+  --developing-bg: #e9f0ff;
+  --exploring: #7a4fd1;
+  --exploring-bg: #f1ebff;
+  --needs-practice: #b54708;
+  --needs-practice-bg: #fff2e2;
+  --unexplored: #5b6375;
+  --unexplored-bg: #eef0f4;
+
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+  --focus-ring: #2563eb;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 3px rgba(23, 27, 38, 0.08);
+  --shadow-md: 0 8px 24px rgba(23, 27, 38, 0.08);
+}
+
+[data-contrast='high'] {
+  --bg-canvas: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f4f6;
+  --bg-muted: #e5e7eb;
+  --ink-primary: #000000;
+  --ink-secondary: #111827;
+  --ink-muted: #1f2937;
+  --border-subtle: #374151;
+  --border-strong: #000000;
+  --brand-primary: #1d28b8;
+  --brand-primary-hover: #111985;
+  --mastered: #065f46;
+  --needs-practice: #9a3412;
+  --focus-ring: #000000;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-canvas: #11151d;
+  --bg-surface: #1a202b;
+  --bg-subtle: #232b39;
+  --bg-muted: #2d3645;
+
+  --ink-primary: #eff2fa;
+  --ink-secondary: #c0c8d7;
+  --ink-muted: #9aa6bb;
+
+  --border-subtle: #3a4557;
+  --border-strong: #526077;
+
+  --brand-primary: #a8b0ff;
+  --brand-primary-hover: #c4c9ff;
+  --brand-soft: #2c3452;
+
+  --mastered: #55d6ae;
+  --mastered-bg: #173c35;
+  --developing: #8db2ff;
+  --developing-bg: #202f4c;
+  --exploring: #c0a0ff;
+  --exploring-bg: #34284d;
+  --needs-practice: #ffb270;
+  --needs-practice-bg: #49321f;
+  --unexplored: #c1c8d4;
+  --unexplored-bg: #2a303a;
+
+  --danger: #ff9e96;
+  --danger-bg: #482a2b;
+  --focus-ring: #aab5ff;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-reduced-motion='true'] *,
+[data-reduced-motion='true'] *::before,
+[data-reduced-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

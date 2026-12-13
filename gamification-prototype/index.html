@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#08111f" />
+  <title>Realmweaver // Knowledge Quest</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Realmweaver home"><span class="brand-mark">✳</span><span><b>REALMWEAVER</b><small>KNOWLEDGE QUEST</small></span></a>
+      <form id="topicForm" class="topic-search" role="search"><label for="topicInput">ADVENTURE TOPIC</label><input id="topicInput" type="search" value="Cybersecurity" placeholder="Try electric machines or quantum tunneling" aria-label="Enter a learning topic"><button class="button button-primary" type="submit">Shape world</button></form>
+      <div class="topbar-stats">
+        <div class="stat-pill"><span>✦</span><strong id="xpValue">0 XP</strong></div>
+        <div class="stat-pill"><span>❤️</span><strong id="healthValue">3 / 3</strong></div>
+        <button class="button button-quiet" id="wardrobeButton" type="button">Wardrobe <kbd>C</kbd></button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="campaign-panel">
+        <div class="panel-title"><span>THE EIGHT CITIES</span><span id="campaignProgress">0 / 8</span></div>
+        <h1>Lost Lore<br />Kingdom</h1>
+        <p class="campaign-intro">Eight cities fell silent. Restore their knowledge seals, master each trial, and reach the Crown Guardian.</p>
+        <div class="progress-track"><i id="progressFill"></i></div>
+        <nav id="missionMap" class="mission-map" aria-label="Mission map"></nav>
+        <div class="ability-card">
+          <div class="ability-heading"><span class="ability-icon">⚡</span><div><small>ACTIVE BUILD</small><strong id="abilityTitle">No abilities yet</strong></div></div>
+          <p id="abilityText">Complete a mission to earn XP and unlock an ability.</p>
+          <div id="petStatus" class="milestone-status">Companion unlocks at mission 4</div>
+          <div id="auraStatus" class="milestone-status">Aura shield unlocks at mission 6</div>
+        </div>
+        <button class="text-button" id="resetButton" type="button">Reset campaign</button>
+      </aside>
+
+      <main class="game-column">
+        <section class="mission-heading">
+          <div>
+            <div class="eyebrow" id="missionEyebrow">CYBERSECURITY · RECALL</div>
+            <h2 id="missionTitle">The First City</h2>
+            <p id="missionSubtitle">Choose a mission to begin your journey.</p>
+          </div>
+          <div class="objective-chip"><span class="objective-dot"></span><span id="objectiveText">Campaign ready</span></div>
+        </section>
+
+        <section class="game-frame" aria-label="2D platform game">
+          <canvas id="gameCanvas" width="1280" height="640" tabindex="0" aria-label="Topic-based 2D role-playing game. Focus this game area to use left and right to move, Space to jump, E to interact, J to attack, Shift to dodge."></canvas>
+          <div class="canvas-vignette"></div>
+          <div class="screen-overlay" id="menuOverlay">
+            <div class="screen-card title-card">
+              <div class="screen-kicker">A TOPIC-SHAPED ROLE-PLAYING CAMPAIGN</div>
+              <h2>Lost Lore<br /><em>Kingdom</em></h2>
+              <p>An ancient kingdom has lost the knowledge that held its cities together. Restore eight seals, earn new gear, and face the guardian that guards the final memory.</p>
+              <button id="startButton" class="button button-primary" type="button">Start mission <span>→</span></button>
+              <div class="tiny-note">Progress saves in this browser.</div>
+            </div>
+          </div>
+          <div class="screen-overlay hidden" id="introOverlay" aria-live="polite">
+            <div class="intro-caption"><small id="introKicker">MISSION 01 · OPENING</small><h2 id="introTitle"></h2><p id="introText"></p><div class="intro-progress"><i id="introProgress"></i></div><span>Scene begins in <b id="introCountdown">5</b></span></div>
+          </div>
+          <div class="screen-overlay hidden" id="resultOverlay">
+            <div class="screen-card result-card"><div class="result-mark" id="resultMark">✦</div><div class="screen-kicker" id="resultKicker">MISSION COMPLETE</div><h2 id="resultTitle">Signal secured</h2><p id="resultText"></p><div class="reward-banner" id="rewardBanner"></div><button id="nextButton" class="button button-primary" type="button">Next mission <span>→</span></button></div>
+          </div>
+          <div class="screen-overlay hidden" id="wardrobeOverlay">
+            <div class="screen-card wardrobe-card"><button id="closeWardrobe" class="icon-button close-button" type="button" aria-label="Close wardrobe">×</button><div class="screen-kicker">CHARACTER CUSTOMIZATION</div><h2>Make your mark.</h2><p>Earn XP to unlock palettes, hats, and outfits. Your avatar stays a stickman; the style is yours.</p><div class="wardrobe-grid"><label>Skin palette<select id="skinSelect"></select></label><label>Headwear<select id="hatSelect"></select></label><label>Outfit<select id="outfitSelect"></select></label></div><div class="wardrobe-preview"><canvas id="avatarPreview" width="180" height="180"></canvas><div><strong id="wardrobeXp">0 XP</strong><span id="wardrobeUnlockHint">Finish missions to unlock more looks.</span></div></div><button class="button button-primary" id="saveWardrobe" type="button">Save look</button></div>
+          </div>
+          <div class="hud-left"><div class="hud-location"><span id="locationDot"></span><strong id="locationName">SAFEHOUSE</strong></div><div class="hud-tip" id="hudTip">Move with A / D or ← / →</div></div>
+          <div class="hud-right"><span id="weaponLabel">UNARMED</span><span class="hud-divider"></span><span id="abilityLabel">NO ABILITY</span></div>
+          <div class="mobile-controls" aria-label="Touch controls"><button data-control="left" aria-label="Move left">◀</button><button data-control="right" aria-label="Move right">▶</button><button data-control="jump" aria-label="Jump">⬆</button><button data-control="attack" aria-label="Attack">✦</button><button data-control="gear" aria-label="Switch weapon">⚔</button><button data-control="interact" aria-label="Interact">E</button></div>
+        </section>
+
+        <section class="dialogue-panel hidden" id="dialoguePanel" aria-live="polite">
+          <div class="dialogue-portrait" id="dialoguePortrait">?</div><div class="dialogue-copy"><div><small id="dialogueRole">TRAVELER</small><strong id="dialogueName">Guide</strong></div><p id="dialogueText"></p><div class="dialogue-reply hidden" id="dialogueReply"><textarea id="answerInput" rows="2" aria-label="Your reply" placeholder="Explain your reasoning in your own words..."></textarea><div class="dialogue-actions"><button id="submitAnswer" class="button button-primary" type="button">Reply</button><button id="hintButton" class="text-button" type="button">Hint</button></div></div><p id="answerFeedback" class="answer-feedback" aria-live="polite"></p></div><button id="challengeClose" class="dialogue-close" type="button" aria-label="Close conversation">×</button>
+        </section>
+        <section class="game-bottom">
+          <div class="control-guide"><span><kbd>A</kbd><kbd>D</kbd> move</span><span><kbd>Space</kbd> jump</span><span><kbd>E</kbd> interact / reply</span><span><kbd>J</kbd> attack</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> gear</span><span><kbd>Shift</kbd> dodge</span></div>
+          <button class="button button-quiet" id="interactButton" type="button">Interact <kbd>E</kbd></button>
+        </section>
+        <section class="mission-brief"><div><span class="brief-label">MISSION BRIEF</span><p id="briefText">Change the topic to reshape the city's knowledge trials.</p></div><div class="mission-badges" id="missionBadges"></div></section>
+        <p class="prototype-note">Knowledge missions adapt to your chosen topic. Local answer-depth checks support this prototype; connect an evaluator for factual AI assessment.</p>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="game.js"></script>
+</body>
+</html>

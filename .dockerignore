@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.git
+**/__pycache__
+**/.pytest_cache
+**/.cache
+**/.wrangler
+**/node_modules
+**/dist
+**/.venv
+**/venv
+*.log

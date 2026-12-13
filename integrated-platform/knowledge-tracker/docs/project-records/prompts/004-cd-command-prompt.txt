@@ -1,0 +1,1 @@
+command to change directory to the folder where aa is created to load the liocal server

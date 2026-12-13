@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10120f">
+  <title>Vidya Vinodah · Learning activities</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/assets/vidya-vinodah-icon-192.png">
+  <link rel="apple-touch-icon" href="/static/assets/vidya-vinodah-icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/activities/static/styles.css">
+  <link rel="stylesheet" href="/activities/static/games.css">
+  <link rel="stylesheet" href="/activities/static/layers.css">
+  <link rel="stylesheet" href="/activities/static/listener.css">
+  <link rel="stylesheet" href="/activities/static/learning-activities.css">
+  <link rel="stylesheet" href="/activities/static/guided-mode.css">
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><img class="brand-logo-small" src="/static/assets/vidya-vinodah-logo.jpg" alt=""><span>VIDYA VINODAH <i>/ LEARNING ACTIVITIES</i></span></a>
+    <div class="top-stats"><span class="status"><b></b> RECALL MODE</span><span class="stat-pill">✦ <strong id="score">000</strong> XP</span><span class="stat-pill">◈ <strong id="sparks">0</strong> sparks</span><span class="stat-pill">🔥 <strong id="streak">0</strong> streak</span></div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><span>01</span> LEARN IT. PLAY IT. KEEP IT.</div>
+      <h1>Make knowledge<br><em>stick.</em></h1>
+      <p id="intro-copy" class="intro-copy">Turn any topic into a quick recall challenge. A little retrieval practice goes a long way.</p>
+    </section>
+
+    <nav id="layer-tabs" class="layer-tabs" aria-label="Learning layers">
+      <button type="button" data-layer="memorization" class="active"><span>01</span> Memorization</button>
+      <button type="button" data-layer="understanding"><span>02</span> Understanding</button>
+      <button type="button" data-layer="analysis"><span>03</span> Analysis &amp; Evaluation</button>
+      <button type="button" data-layer="design"><span>04</span> Design</button>
+      <button type="button" data-layer="research"><span>05</span> Research</button>
+    </nav>
+
+    <div id="understanding-area" class="learning-area" hidden>
+    <nav class="activity-tabs" aria-label="Understanding activities">
+      <button type="button" data-understanding="feynman" class="active">Teach-back listener</button>
+      <button type="button" data-understanding="concept-map">Concept map</button>
+      <button type="button" data-understanding="predict-observe">Predict · Observe · Explain</button>
+      <button type="button" data-understanding="analogy">Analogy builder</button>
+      <button type="button" data-understanding="examples">Examples &amp; non-examples</button>
+    </nav>
+    <p class="privacy-note layer-privacy">Notes and responses are sent for AI feedback only when you request it. Standalone use does not save activity content. In an integrated course, the evaluated answer, score, and feedback summary are recorded by the Knowledge Tracker as practice evidence for the mapped concepts.</p>
+    <section id="listener-area" class="listener-area panel understanding-panel">
+      <div class="listener-heading"><div><div class="eyebrow"><span>LEVEL 02</span> TEACH IT BACK</div><h2>Feynman Study Listener</h2></div><span class="source-badge">SOURCE-GROUNDED FEEDBACK</span></div>
+      <p class="listener-intro">Share the lesson or module, then explain it in your own words. The listener compares your explanation with that material and points out what came through, what needs correction, and what you may have missed.</p>
+      <label class="listener-topic"><span>TOPIC / MODULE NAME <i>OPTIONAL</i></span><input id="listener-topic" maxlength="100" placeholder="e.g., Electromagnetic induction"></label>
+      <div class="listener-grid">
+        <label class="listener-field"><span>LESSON / MODULE MATERIAL</span><textarea id="source-material" maxlength="16000" placeholder="Paste the notes, lesson text, or key material to compare against…"></textarea><small>Use the material you want the explanation checked against.</small></label>
+        <label class="listener-field"><span>YOUR EXPLANATION</span><textarea id="learner-explanation" maxlength="16000" placeholder="Explain what you learned in your own words…"></textarea><small id="speech-status">You can type, or speak your explanation and review the transcript here.</small></label>
+      </div>
+      <div class="listener-actions"><div class="speech-controls"><button id="start-listening" class="action-button">🎙 Start speaking</button><button id="stop-listening" class="action-button" disabled>Stop</button><button id="clear-listener" class="action-button">Clear</button></div><button id="analyze-explanation" class="start-button"><span>Listen and analyze</span><b>↗</b></button></div>
+      <p class="privacy-note">Speech is transcribed in your browser. When you choose Analyze, the lesson material and transcript are sent to the server-side AI for feedback. In an integrated course, your evaluated explanation, score, and feedback summary are also recorded by the Knowledge Tracker as practice evidence.</p>
+      <section id="listener-results" class="listener-results" hidden aria-live="polite"></section>
+    </section>
+    <section id="concept-map-panel" class="activity-panel panel" hidden>
+      <div class="activity-heading"><div><div class="eyebrow"><span>UNDERSTANDING</span> THINK IN RELATIONSHIPS</div><h2>Concept Map Whiteboard</h2></div><span class="source-badge">EDIT · CONNECT · REVIEW</span></div>
+      <p class="activity-intro">Write notes, choose a shape and role, arrange ideas, then connect them. Double-click an arrow label to describe the relationship. Add lesson notes before asking AI to review your map.</p>
+      <label class="listener-field activity-source"><span>LESSON NOTES FOR MAP REVIEW</span><textarea id="map-source" maxlength="16000" placeholder="Paste or write the source notes that your map should represent…"></textarea></label>
+      <div class="map-toolbar"><span>ADD A SHAPE</span><button type="button" data-add-shape="rectangle">▰ Note</button><button type="button" data-add-shape="rounded">▢ Process</button><button type="button" data-add-shape="diamond">◇ Decision</button><button type="button" data-add-shape="ellipse">◯ Start / end</button><button type="button" data-add-shape="parallelogram">▱ Input / output</button><label>LABEL <select id="map-role"><option>Concept</option><option>Process</option><option>Decision</option><option>Input</option><option>Output</option><option>Evidence</option><option>Variable</option></select></label><button id="map-connect" type="button">↗ Draw arrow</button><button id="map-clear" type="button">Clear map</button></div>
+      <div class="map-board-scroll"><div id="map-board" class="map-board" aria-label="Concept map whiteboard"><svg id="map-lines" class="map-lines" aria-hidden="true"></svg><div id="map-nodes" class="map-nodes"></div><div id="map-edges" class="map-edges"></div><div id="map-empty" class="map-empty">Add a shape to start your map.</div></div></div>
+      <div class="activity-actions"><button id="map-review" class="start-button" type="button"><span>Review my concept map</span><b>↗</b></button></div><section id="map-feedback" class="activity-feedback" hidden aria-live="polite"></section>
+    </section>
+    <section id="poe-panel" class="activity-panel panel" hidden>
+      <div class="activity-heading"><div><div class="eyebrow"><span>UNDERSTANDING</span> MAKE A PREDICTION</div><h2>Predict · Observe · Explain</h2></div><span class="source-badge">THINK BEFORE REVEAL</span></div>
+      <p class="activity-intro">Give the AI your topic notes. It will create a source-grounded situation. Record your prediction before revealing the observation, then explain why it happened.</p>
+      <div class="listener-grid"><label class="listener-field"><span>TOPIC</span><input id="poe-topic" placeholder="e.g., Electric circuits"><span class="field-gap">SOURCE NOTES</span><textarea id="poe-source" maxlength="16000" placeholder="Paste or write the material for this activity…"></textarea></label><div id="poe-challenge" class="poe-stage"><p class="activity-placeholder">A challenge will appear here after you provide notes.</p></div></div>
+      <div class="activity-actions"><button id="poe-create" class="action-button primary" type="button">Create a situation</button></div><section id="poe-feedback" class="activity-feedback" hidden aria-live="polite"></section>
+    </section>
+    <section id="analogy-panel" class="activity-panel panel" hidden>
+      <div class="activity-heading"><div><div class="eyebrow"><span>UNDERSTANDING</span> EXPLAIN WITH AN ANALOGY</div><h2>Analogy Builder</h2></div><span class="source-badge">SPEAK OR TYPE</span></div>
+      <p class="activity-intro">Add the lesson notes, then speak or type an analogy for the concept. The listener checks which parts map well and where the comparison may mislead.</p>
+      <label class="listener-topic"><span>TOPIC / CONCEPT</span><input id="analogy-topic" maxlength="100" placeholder="What concept are you explaining?"></label>
+      <label class="listener-field activity-source"><span>LESSON NOTES</span><textarea id="analogy-source" maxlength="16000" placeholder="Paste or write the lesson material the analogy should explain…"></textarea></label>
+      <div class="speech-controls analogy-controls"><button id="analogy-start" class="action-button" type="button">🎙 Start speaking</button><button id="analogy-stop" class="action-button" type="button" disabled>Stop</button><span id="analogy-status" role="status">Speak into the transcript or type your analogy below.</span></div>
+      <label class="listener-field transcript-field"><span>YOUR ANALOGY</span><textarea id="analogy-transcript" placeholder="Explain the concept through an analogy…"></textarea></label>
+      <div class="activity-actions"><button id="analogy-review" class="start-button" type="button"><span>Review my analogy</span><b>↗</b></button><button id="analogy-clear" class="action-button" type="button">Clear</button></div><section id="analogy-feedback" class="activity-feedback" hidden aria-live="polite"></section>
+    </section>
+    <section id="examples-panel" class="activity-panel panel" hidden>
+      <div class="activity-heading"><div><div class="eyebrow"><span>UNDERSTANDING</span> TEST THE BOUNDARIES</div><h2>Examples &amp; Non-examples</h2></div><span class="source-badge">SOURCE-ALIGNED CASES</span></div>
+      <p class="activity-intro">The AI creates relevant, clear cases from your notes. Classify each one. If a case is genuinely ambiguous, the review will flag it and accept a reasonable interpretation.</p>
+      <label class="listener-topic"><span>CONCEPT TO CLASSIFY</span><input id="examples-concept" maxlength="150" placeholder="e.g., A renewable energy source"></label>
+      <label class="listener-field activity-source"><span>LESSON NOTES</span><textarea id="examples-source" maxlength="16000" placeholder="Paste or write the concept definition and relevant criteria…"></textarea></label>
+      <div class="activity-actions"><button id="examples-create" class="action-button primary" type="button">Create cases</button><button id="examples-check" class="start-button" type="button" disabled><span>Check my classifications</span><b>↗</b></button></div>
+      <div id="examples-cases" class="examples-cases"></div><section id="examples-feedback" class="activity-feedback" hidden aria-live="polite"></section>
+    </section>
+    </div>
+
+    <section id="analysis-area" class="learning-area panel analysis-area" hidden>
+      <div class="activity-heading"><div><div class="eyebrow"><span>LEVEL 03</span> REASON FROM EVIDENCE</div><h2>Analysis &amp; Evaluation</h2></div><span class="source-badge">PREDICT · DEBATE · INVESTIGATE</span></div>
+      <p class="privacy-note">Notes and responses are sent for AI feedback only when you request a scenario or review. Standalone use does not save activity content. In an integrated course, the evaluated answer, score, and feedback summary are recorded by the Knowledge Tracker as practice evidence for the mapped concepts.</p>
+      <nav class="activity-tabs analysis-tabs" aria-label="Analysis activities"><button type="button" data-analysis="change" class="active">Change conditions</button><button type="button" data-analysis="debate">Justification debate</button><button type="button" data-analysis="investigate">Application investigation</button><button type="button" data-analysis="solutions">Compare solutions</button></nav>
+      <section id="analysis-change-panel" class="analysis-activity">
+        <p class="activity-intro">See the baseline system and the changed conditions. Predict what behavior and output will change, the effect on the application, and why. Record your prediction before revealing the reference outcome.</p>
+        <label class="listener-topic"><span>TOPIC</span><input id="change-topic" maxlength="100" placeholder="e.g., Semiconductor switching"></label>
+        <label class="listener-field activity-source"><span>REFERENCE NOTES</span><textarea id="change-source" maxlength="16000" placeholder="Paste the material the scenario should be based on…"></textarea></label>
+        <div class="activity-actions"><button id="change-create" class="action-button primary" type="button">Create scenario</button></div>
+        <div id="change-challenge" class="poe-stage"><p class="activity-placeholder">Add a topic and notes to create a scenario.</p></div><section id="change-feedback" class="activity-feedback" hidden aria-live="polite"></section>
+      </section>
+      <section id="analysis-debate-panel" class="analysis-activity" hidden>
+        <p class="activity-intro">The AI takes a reasoned technical position. Challenge it using evidence and principles from your notes. It should recognize a sound argument and concede when you establish your case.</p>
+        <label class="listener-topic"><span>TOPIC</span><input id="debate-topic" maxlength="100" placeholder="e.g., Power electronics"></label>
+        <label class="listener-field activity-source"><span>REFERENCE NOTES</span><textarea id="debate-source" maxlength="16000" placeholder="Add technical facts and principles to ground the debate…"></textarea></label>
+        <label class="listener-field activity-source"><span>APPLICATION / DECISION TO DEBATE</span><textarea id="debate-context" maxlength="2500" placeholder="Describe the system, requirements, and decision being argued…"></textarea></label>
+        <div class="activity-actions"><button id="debate-start" class="action-button primary" type="button">Start debate</button></div>
+        <div id="debate-thread" class="debate-thread" aria-live="polite"></div>
+        <div id="debate-reply-area" hidden><label class="listener-field activity-source"><span>YOUR TECHNICAL ARGUMENT</span><textarea id="debate-reply" maxlength="1800" placeholder="State your reasoning and evidence…"></textarea></label><button id="debate-send" class="start-button" type="button"><span>Make your case</span><b>↗</b></button></div>
+      </section>
+      <section id="analysis-investigate-panel" class="analysis-activity" hidden>
+        <p class="activity-intro">Infer which device, algorithm, or method is likely being used from the application and observed behavior. Explain the evidence, and name alternatives if the clues do not determine a unique answer. Some cases may involve a failure diagnosis.</p>
+        <label class="listener-topic"><span>TOPIC</span><input id="investigate-topic" maxlength="100" placeholder="e.g., Switching converters"></label>
+        <label class="listener-field activity-source"><span>REFERENCE NOTES</span><textarea id="investigate-source" maxlength="16000" placeholder="Paste facts about candidate devices, algorithms, or methods…"></textarea></label>
+        <label class="listener-field activity-source"><span>APPLICATION CONTEXT</span><textarea id="investigate-context" maxlength="3000" placeholder="What is this system used for? Include relevant requirements or symptoms…"></textarea></label>
+        <div class="activity-actions"><button id="investigate-create" class="action-button primary" type="button">Create investigation</button></div>
+        <div id="investigate-challenge" class="poe-stage"><p class="activity-placeholder">Your application case will appear here.</p></div><section id="investigate-feedback" class="activity-feedback" hidden aria-live="polite"></section>
+      </section>
+      <section id="analysis-solutions-panel" class="analysis-activity" hidden>
+        <p class="activity-intro">Compare plausible solutions against the stated constraints. More than one option may work; your explanation of the trade-offs matters.</p>
+        <label class="listener-topic"><span>TOPIC</span><input id="solutions-topic" maxlength="100" placeholder="Topic"></label>
+        <label class="listener-field activity-source"><span>REFERENCE NOTES</span><textarea id="solutions-source" maxlength="16000" placeholder="Add technical knowledge the options should respect…"></textarea></label>
+        <label class="listener-field activity-source"><span>PROBLEM / REQUIREMENTS</span><textarea id="solutions-problem" maxlength="2500" placeholder="Describe the application and its constraints…"></textarea></label>
+        <div class="activity-actions"><button id="solutions-create" class="action-button primary" type="button">Create options</button></div>
+        <div id="solutions-options" class="solution-options"></div>
+        <label id="solutions-reason-wrap" class="listener-field activity-source" hidden><span>WHY DOES YOUR CHOICE FIT?</span><textarea id="solutions-reason" maxlength="2200" placeholder="Explain how the choice meets requirements and what trade-offs you accept…"></textarea></label>
+        <div class="activity-actions"><button id="solutions-review" class="start-button" type="button" disabled><span>Review my reasoning</span><b>↗</b></button></div><section id="solutions-feedback" class="activity-feedback" hidden aria-live="polite"></section>
+      </section>
+    </section>
+
+    <section id="design-area" class="learning-area panel design-area" hidden>
+      <div class="activity-heading"><div><div class="eyebrow"><span>LEVEL 04</span> CREATE AND REFINE</div><h2>Design Studio</h2></div><span class="source-badge">MODEL · CONNECT · JUSTIFY</span></div>
+      <p class="privacy-note">Design briefs and maps are sent for AI feedback only when you request a challenge or review. Standalone use does not save activity content. In an integrated course, the evaluated answer, score, and feedback summary are recorded by the Knowledge Tracker as practice evidence for the mapped concepts.</p>
+      <nav class="activity-tabs design-tabs" aria-label="Design activities"><button type="button" data-design="build" class="active">Build from scratch</button><button type="button" data-design="improve">Improve a design</button><button type="button" data-design="decompose">Decompose a system</button><button type="button" data-design="choices">Reason about choices</button></nav>
+      <section id="design-build-panel" class="design-activity">
+        <p class="activity-intro">Describe the requirements, then represent your system with labeled parts and directed connections. Use arrow labels to explain what flows or how components interact. This canvas describes a system; it does not calculate or simulate it.</p>
+        <label class="listener-topic"><span>TOPIC / SYSTEM</span><input id="design-build-topic" maxlength="100" placeholder="e.g., Small wind-powered water pump"></label>
+        <label class="listener-field activity-source"><span>DESIGN REQUIREMENTS / NOTES</span><textarea id="design-build-source" maxlength="16000" placeholder="What must the system do? What parts, resources, or constraints are known?"></textarea></label>
+        <label class="listener-field activity-source"><span>DESIGN GOAL</span><textarea id="design-brief" maxlength="3000" placeholder="Describe the system you want to build and its requirements…"></textarea></label>
+        <div class="activity-actions"><button id="design-build-review" class="start-button" type="button"><span>Review my design</span><b>↗</b></button></div>
+      </section>
+      <section id="design-improve-panel" class="design-activity" hidden>
+        <p class="activity-intro">Generate a baseline design and improvement goal from your notes. Use the shared canvas below to draw your improved version, adding or changing parts to meet the goal and constraints.</p>
+        <label class="listener-topic"><span>TOPIC</span><input id="design-improve-topic" maxlength="100" placeholder="Topic or system"></label>
+        <label class="listener-field activity-source"><span>REFERENCE NOTES</span><textarea id="design-improve-source" maxlength="16000" placeholder="Paste relevant principles, parts, and constraints…"></textarea></label>
+        <label class="listener-topic"><span>IMPROVEMENT TARGET</span><input id="improvement-goal" maxlength="500" placeholder="e.g., Reduce heat while maintaining fast switching"></label>
+        <div class="activity-actions"><button id="improve-create" class="action-button primary" type="button">Create baseline challenge</button></div><div id="improve-baseline" class="poe-stage"><p class="activity-placeholder">The baseline design and constraints will appear here.</p></div>
+        <div class="activity-actions"><button id="improve-review" class="start-button" type="button" disabled><span>Review my improvement</span><b>↗</b></button></div>
+      </section>
+      <section id="design-decompose-panel" class="design-activity" hidden>
+        <p class="activity-intro">Describe a machine or device, then break it into parts on the shared canvas. Label responsibilities and connect parts to show how the whole system works.</p>
+        <label class="listener-topic"><span>TOPIC / SYSTEM</span><input id="decompose-topic" maxlength="100" placeholder="e.g., Electric vehicle drivetrain"></label>
+        <label class="listener-field activity-source"><span>REFERENCE NOTES</span><textarea id="decompose-source" maxlength="16000" placeholder="Paste source material that describes or explains the system…"></textarea></label>
+        <label class="listener-field activity-source"><span>MACHINE / SYSTEM DESCRIPTION</span><textarea id="system-description" maxlength="2500" placeholder="Describe the machine and how it is used…"></textarea></label>
+        <div class="activity-actions"><button id="decompose-review" class="start-button" type="button"><span>Review my decomposition</span><b>↗</b></button></div>
+      </section>
+      <section id="design-choices-panel" class="design-activity" hidden>
+        <p class="activity-intro">Describe a design and its application, then explain several component or material choices. The review considers each rationale in context and distinguishes evidence from plausible assumptions.</p>
+        <label class="listener-topic"><span>TOPIC</span><input id="choices-topic" maxlength="100" placeholder="Topic or system"></label>
+        <label class="listener-field activity-source"><span>REFERENCE NOTES</span><textarea id="choices-source" maxlength="16000" placeholder="Add relevant material properties and application requirements…"></textarea></label>
+        <label class="listener-field activity-source"><span>DESIGN AND APPLICATION</span><textarea id="choices-description" maxlength="3000" placeholder="Describe the system, context, materials, and selected components…"></textarea></label>
+        <label class="listener-field activity-source"><span>YOUR REASONS</span><textarea id="choices-reasoning" maxlength="4000" placeholder="Explain why you think each design choice was made and its trade-offs…"></textarea></label>
+        <div class="activity-actions"><button id="choices-review" class="start-button" type="button"><span>Review my reasoning</span><b>↗</b></button></div>
+      </section>
+      <section id="design-canvas-section" class="design-canvas-section">
+        <h3>Symbolic design canvas</h3><p class="activity-intro">Add a part, choose its role, arrange it, then connect start and end blocks. Double-click an arrow label to edit the connection.</p>
+        <div class="map-toolbar"><span>ADD A PART</span><button type="button" data-design-add-shape="rectangle">▰ Component</button><button type="button" data-design-add-shape="rounded">▢ Process</button><button type="button" data-design-add-shape="diamond">◇ Decision</button><button type="button" data-design-add-shape="ellipse">◯ Start / end</button><button type="button" data-design-add-shape="parallelogram">▱ Input / output</button><label>ROLE <select id="design-role"><option>Component</option><option>Motor</option><option>Generator</option><option>Controller</option><option>Power source</option><option>Sensor</option><option>Process</option><option>Decision</option><option>Interface</option><option>Material</option></select></label><button id="design-connect" type="button">↗ Draw connection</button><button id="design-clear" type="button">Clear design</button></div>
+        <div class="map-board-scroll"><div id="design-board" class="map-board" aria-label="Symbolic design canvas"><svg id="design-lines" class="map-lines" aria-hidden="true"></svg><div id="design-nodes" class="map-nodes"></div><div id="design-edges" class="map-edges"></div><div id="design-empty" class="map-empty">Add a component to begin.</div></div></div>
+        <section id="design-feedback" class="activity-feedback" hidden aria-live="polite"></section>
+      </section>
+    </section>
+
+    <section id="research-area" class="research-area panel" hidden>
+      <div class="activity-heading"><div><div class="eyebrow"><span>LEVEL 05</span> INVESTIGATE EVIDENCE</div><h2>Research Studio</h2></div><span class="source-badge">READ · COMPARE · PROPOSE</span></div>
+      <p class="privacy-note">Research notes are sent for AI feedback only when you request a comparison or review. Standalone use does not save submitted material. In an integrated course, the evaluated answer, score, and feedback summary are recorded by the Knowledge Tracker as practice evidence. Study comparison uses only excerpts you provide.</p>
+      <nav class="activity-tabs research-tabs" aria-label="Research activities"><button type="button" data-research="compare" class="active">Compare studies</button><button type="button" data-research="experiment">Design an experiment</button></nav>
+      <section id="research-compare-panel" class="research-activity">
+        <p class="activity-intro">Paste excerpts, abstracts, or your own accurate summaries of two studies. The comparison stays within the information you provide; unreported details are marked as not stated.</p>
+        <label class="listener-topic"><span>TOPIC</span><input id="compare-topic" maxlength="100" placeholder="Research topic"></label>
+        <div class="listener-grid"><label class="listener-field"><span>STUDY A — ABSTRACT / NOTES</span><textarea id="study-a" maxlength="10000" placeholder="Paste an abstract, methods and results excerpt, or a careful summary…"></textarea></label><label class="listener-field"><span>STUDY B — ABSTRACT / NOTES</span><textarea id="study-b" maxlength="10000" placeholder="Paste another study's abstract, methods and results, or a summary…"></textarea></label></div>
+        <div class="activity-actions"><button id="compare-studies" class="start-button" type="button"><span>Compare the studies</span><b>↗</b></button></div><section id="compare-feedback" class="activity-feedback" hidden aria-live="polite"></section>
+      </section>
+      <section id="research-experiment-panel" class="research-activity" hidden>
+        <p class="activity-intro">Propose a testable method for your question. The review checks whether the plan can answer it, what evidence it gathers, and what limitations or ethics deserve attention.</p>
+        <label class="listener-topic"><span>TOPIC</span><input id="experiment-topic" maxlength="100" placeholder="Research topic"></label>
+        <label class="listener-field activity-source"><span>BACKGROUND NOTES</span><textarea id="experiment-source" maxlength="12000" placeholder="Paste the relevant background or source material…"></textarea></label>
+        <label class="listener-field activity-source"><span>RESEARCH QUESTION</span><textarea id="research-question" maxlength="800" placeholder="What specific question will the experiment answer?"></textarea></label>
+        <label class="listener-field activity-source"><span>PROPOSED METHOD</span><textarea id="proposed-method" maxlength="7000" placeholder="Describe what you will change or observe, what you will measure, how you will collect evidence, and relevant controls or safeguards…"></textarea></label>
+        <div class="activity-actions"><button id="review-experiment" class="start-button" type="button"><span>Review my experiment</span><b>↗</b></button></div><section id="experiment-feedback" class="activity-feedback" hidden aria-live="polite"></section>
+      </section>
+    </section>
+
+    <section class="setup panel">
+      <div class="setup-heading"><span class="step">01</span><div><h2>Choose your subject</h2><p>We’ll build a fresh set of clues around it.</p></div><span class="spark">✳</span></div>
+      <form id="setup-form">
+        <label class="topic-wrap"><span class="sr-only">Study topic</span><span class="topic-icon">⌕</span><input id="topic" maxlength="100" required placeholder="Try cybersecurity, biology, calculus…" value="Cybersecurity"><button class="clear-topic" type="button" aria-label="Clear topic">×</button></label>
+        <div class="controls-row">
+          <label class="select-control"><span>CHALLENGE</span><select id="difficulty"><option value="easy">Warm up</option><option value="medium" selected>Focused</option><option value="hard">Deep recall</option></select></label>
+          <label class="select-control"><span>GAME MODE</span><select id="game"><option value="mix" selected>Surprise me</option><option value="crossword">Crossword</option><option value="jumble">Word jumble</option><option value="hangman">Hangman</option><option value="error">Error Detective</option><option value="rebus">Picture Rebus</option><option value="ascii">ASCII Riddle</option><option value="word-search">Word Search</option><option value="diagram">Diagram Label Blitz</option><option value="match">Memory Match</option></select></label>
+          <button class="start-button" type="submit"><span>Build my game</span><b>↗</b></button>
+        </div>
+      </form>
+      <div class="suggestions"><span>QUICK START</span><button type="button">Cybersecurity</button><button type="button">Physics</button><button type="button">Biology</button><button type="button">Mathematics</button></div>
+    </section>
+
+    <section id="game-area" class="game-area" hidden>
+      <div class="game-title-row"><div><div class="eyebrow"><span>02</span> YOUR RECALL SESSION</div><h2 id="game-title">Crossword <small id="game-topic"></small></h2></div><button id="new-set" class="quiet-button">↻ New set</button></div>
+      <nav id="game-tabs" class="game-tabs" aria-label="Game modes"></nav>
+      <div id="play-panel" class="play-panel panel"></div>
+    </section>
+    <footer><span>RECALL ARCADE</span><span>SMALL ROUNDS. STRONGER MEMORY.</span><span>BUILT FOR YOUR BRAIN <b>✳</b></span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/activities/static/app.js" defer></script>
+</body>
+</html>

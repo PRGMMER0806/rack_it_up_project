@@ -1,0 +1,81 @@
+Build an AI personal tutor with a knowledge graph engine. The product should feel like an engaging learning game while helping each user learn topics at the right level and track their progress.
+
+## User onboarding and conversation
+
+When a user first enters the knowledge graph, let them choose between:
+
+1. **Text conversation**
+2. **Voice conversation**
+
+Use the conversation to understand and record:
+
+- What the user wants to learn
+- Why they want to learn it and what they hope to do with it
+- Their current knowledge and confidence
+- Their preferred pace and learning style
+
+Estimate their level as beginner, intermediate, or advanced. Ask follow-up questions when needed, and let the user correct the estimate. Keep onboarding focused, then take the user directly to the topic they chose.
+
+## Learning experience
+
+For each selected topic, provide two main modes:
+
+### Explorer
+
+Present a structured, navigable learning path for the topic, with enough depth to cover it comprehensively. Organize it into concepts and subtopics, and connect related ideas through the knowledge graph. Adapt explanations, examples, and pacing to the learner’s level and goals. Let users move between concepts without losing their place.
+
+### Testing
+
+Offer varied practice, including:
+
+- Text questions
+- Multiple-choice quizzes
+- Voice answers
+- Puzzles
+- Crossword-style games
+
+Give useful feedback after each response, explain mistakes, and use results to adjust future practice. Make practice feel game-like with clear goals, progress, rewards, and optional challenges. Avoid rewards that distract from learning or punish users for mistakes.
+
+## Progress and knowledge graph
+
+Show a visual progress graph that helps the user understand:
+
+- What they have learned
+- How their knowledge has developed over time
+- Which concepts they have mastered
+- Which concepts need more practice
+- How concepts relate to one another
+
+Make the graph understandable and useful, not just decorative. Explain how progress and mastery are calculated, and avoid presenting estimates as certainty.
+
+## Cloudflare deployment
+
+Prepare the application for hosting on Cloudflare. Choose suitable Cloudflare services for the frontend, backend, data storage, and any required background tasks. Include environment-variable configuration, deployment instructions, and a clear list of any credentials or account setup required. Do not invent credentials or claim deployment has happened unless it actually has.
+
+## Project records
+
+Create and maintain these project records:
+
+### Prompt log
+
+Store every prompt I provide **exactly word for word**, preserving spelling, punctuation, and formatting. For each prompt, add a timestamp. Also add a concise summary of the response and changes made, with a timestamp. Keep original prompts separate from summaries so the exact wording is never altered.
+
+### Idea spill
+
+Create a page for new ideas, features, and possible product directions. Add a timestamp and brief context to each entry. Keep ideas easy to review and refine.
+
+### ADRs
+
+Maintain Architecture Decision Records for meaningful technical decisions. Each record should include the context, decision, alternatives considered, and consequences. Update the records when decisions change.
+
+## Build expectations
+
+- First inspect the existing project and its conventions. Preserve useful existing work.
+- Build a usable end-to-end first version, not just a mockup or static design.
+- Use a polished, responsive interface that works on desktop and mobile.
+- Include clear empty, loading, error, and success states.
+- Make accessibility, keyboard navigation, and readable contrast part of the implementation.
+- Keep user data private and document what is stored.
+- Add a README with setup, architecture, Cloudflare deployment, and project-record instructions.
+- Clearly identify any integrations that need API keys, accounts, or user approval.
+- At completion, summarize what was built, where the project records live, how to run it, and what remains to configure or deploy.    build it

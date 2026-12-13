@@ -38,6 +38,10 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
 )
+# HTTPX logs full request URLs at INFO, which can expose API keys passed as
+# query parameters (for example, Google Generative Language requests).
+for _http_logger in ("httpx", "httpcore"):
+    logging.getLogger(_http_logger).setLevel(logging.WARNING)
 logger = logging.getLogger("personalization.server")
 
 BASE_DIR = Path(__file__).resolve().parent.parent

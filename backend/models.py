@@ -1,0 +1,239 @@
+"""Pydantic data contracts for the Personalization Engine and OTT shell."""
+
+from typing import Any, Dict, List, Literal, Optional
+from pydantic import BaseModel, Field
+
+
+class LearnerProfile(BaseModel):
+    """Structured learner context + sentiment indirectly elicited by the Backend AI Agent."""
+
+    identity_persona: Optional[str] = Field(
+        default=None,
+        description="Who the learner is (e.g., 'College Engineering Student', 'Hobbyist')",
+    )
+    academic_level: Optional[str] = Field(
+        default=None,
+        description="Academic stage (e.g., 'Undergraduate', 'High School', 'Self-Learner')",
+    )
+    interest_domain: Optional[str] = Field(
+        default=None,
+        description="Core passion/interest lens (e.g., 'Formula 1', 'Anime', 'Defense', 'Space')",
+    )
+    sub_interests: List[str] = Field(
+        default_factory=list,
+        description="Specific hooks/sub-niches mentioned in chat (e.g., ['stealth jets', 'radar'])",
+    )
+    target_subject: Optional[str] = Field(
+        default=None,
+        description="Subject or coursework to learn (e.g., 'Electromagnetics', 'Linear Algebra')",
+    )
+    learning_pain_point: Optional[str] = Field(
+        default=None,
+        description="What makes the subject tough or what style helps (e.g., 'visualizing math')",
+    )
+    learning_goal: Optional[str] = Field(
+        default=None,
+        description="Why the learner wants this subject and what outcome they want",
+    )
+    desired_depth: Optional[str] = Field(
+        default=None,
+        description="The intended scope and depth (overview, coursework, professional, research, etc.)",
+    )
+    mood_sentiment: str = Field(
+        default="neutral",
+        description="Detected user mood/sentiment (excited, curious, stressed, playful, chill, focused)",
+    )
+    preferred_vibe: Optional[str] = Field(
+        default=None,
+        description="Preferred narrative energy inferred from tone",
+    )
+    convergence_score: int = Field(
+        default=0,
+        description="0-100 readiness score reflecting depth of understanding + emotional alignment",
+    )
+    convergence_ready: bool = Field(
+        default=False,
+        description="True when enough rich context exists to launch anytime, without forcing early stop",
+    )
+    elicitation_complete: bool = Field(
+        default=False,
+        description="True ONLY when convergence criteria are met AND conversation reaches natural closure",
+    )
+
+
+class ThemeEmojis(BaseModel):
+    """Swappable emoji/icon representatives mapped to OTT UI slots."""
+
+    brand: str = "✨"
+    nav_home: str = "🏠"
+    nav_library: str = "📚"
+    nav_missions: str = "🎯"
+    nav_recalibrate: str = "🔄"
+    video: str = "🎬"
+    article: str = "📄"
+    simulation: str = "⚡"
+    badge: str = "🏅"
+    ack_ok: str = "👍"
+    ack_success: str = "🚀"
+    status: str = "🟢"
+
+
+class ThemeMicrocopy(BaseModel):
+    """Persona-voiced UI strings; layout stays fixed while copy adapts to theme."""
+
+    brand_title: str = "AETHER LEARN"
+    brand_subtitle: str = "Adaptive Edutainment Stream"
+    nav_home: str = "Home"
+    nav_library: str = "Catalog"
+    nav_missions: str = "Track"
+    nav_recalibrate: str = "New Chat"
+    search_placeholder: str = "Search briefings, concepts, modules..."
+    status_badge: str = "Online"
+    hero_eyebrow: str = "Featured Learning Path"
+    hero_primary_cta: str = "Start Watching"
+    hero_secondary_cta: str = "Read Briefing"
+    section_videos: str = "Core Video Lessons"
+    section_articles: str = "Deep-Dive Articles"
+    section_applied: str = "Applied Scenarios & Labs"
+    ack_ok: str = "Got it"
+    ack_success: str = "Great job"
+    action_deploy_msg: str = "Loading your selected module."
+    action_complete_msg: str = "Module marked complete."
+    modal_start_btn: str = "Play Module"
+    modal_complete_btn: str = "Mark Complete"
+    footer_tagline: str = "Personalized by AI Agent"
+
+
+class VoicePersona(BaseModel):
+    """Parameters for zero-cost Web Speech API TTS voice tuning."""
+
+    pitch: float = 1.0
+    rate: float = 1.0
+    intro_announcement: str = "Your personalized learning stream is ready."
+
+
+class ThemeVisuals(BaseModel):
+    """High-impact visual representatives layered onto the invariant OTT palette & layout."""
+
+    visual_motif: str = "generic"
+    card_frame_style: Literal[
+        "frame-default",
+        "frame-tactical",
+        "frame-orbital",
+        "frame-apex",
+        "frame-arcade",
+        "frame-manga",
+        "frame-cinema",
+        "frame-studio",
+        "frame-arena",
+        "frame-terminal",
+    ] = "frame-default"
+    display_transform: Literal["uppercase", "none"] = "none"
+    display_tracking: str = "0.02em"
+    ambient_pattern_url: str = "/api/theme-pattern?motif=generic"
+    hero_emblem_url: str = "/api/emblem?motif=generic&label=LEARN"
+    shelf_divider_style: str = "solid"
+
+
+class ThemeManifest(BaseModel):
+    """Dynamic visual & lexical skin generated by the Backend AI Agent."""
+
+    theme_name: str
+    persona_role: str
+    user_callsign: str
+    font_display: str = "Space Grotesk"
+    font_body: str = "Plus Jakarta Sans"
+    tone_directive: str
+    emojis: ThemeEmojis
+    microcopy: ThemeMicrocopy
+    visuals: ThemeVisuals = Field(default_factory=ThemeVisuals)
+    voice_persona: VoicePersona = Field(default_factory=VoicePersona)
+
+
+class CatalogItem(BaseModel):
+    """Placeholder OTT video/article/lab item reframed through user interest."""
+
+    id: str
+    title: str
+    subtitle: str
+    format: Literal["video", "article", "lab"]
+    duration_label: str
+    difficulty_badge: str
+    concept_tag: str
+    thematic_hook: str
+    summary: str
+    key_takeaways: List[str]
+    placeholder_body: str
+    image_query: str
+    image_url: str
+    fallback_svg_url: str
+    blueprint_svg_url: str = ""
+    # Reserved integration hooks for Engine 1 & Engine 4
+    external_resource_id: Optional[str] = None
+    mastery_progress: int = 0
+
+
+class CatalogShelf(BaseModel):
+    id: str
+    title: str
+    emoji: str
+    items: List[CatalogItem]
+
+
+class CatalogPayload(BaseModel):
+    hero_item: CatalogItem
+    shelves: List[CatalogShelf]
+
+
+class SessionStartRequest(BaseModel):
+    mode: Literal["text", "voice"] = "text"
+
+
+class SessionStartResponse(BaseModel):
+    session_id: str
+    mode: Literal["text", "voice"]
+    opening_message: str
+    profile: LearnerProfile
+    ai_provider: str
+
+
+class ChatTurnRequest(BaseModel):
+    session_id: str
+    message: str
+
+
+class ChatTurnResponse(BaseModel):
+    session_id: str
+    reply: str
+    profile: LearnerProfile
+    convergence_ready: bool
+    elicitation_complete: bool
+    ai_provider: str
+
+
+class PersonalizeRequest(BaseModel):
+    session_id: Optional[str] = None
+    profile_override: Optional[LearnerProfile] = None
+
+
+class PersonalizeResponse(BaseModel):
+    session_id: str
+    profile: LearnerProfile
+    theme: ThemeManifest
+    catalog: CatalogPayload
+    ai_provider: str
+    image_provider: str
+    learning_plan: Optional[Dict[str, Any]] = None
+    integration_status: Optional[Dict[str, Any]] = None
+
+
+class ActionFeedbackRequest(BaseModel):
+    session_id: str
+    action_type: Literal["open_item", "complete_item", "search", "nav"]
+    target_title: Optional[str] = None
+
+
+class ActionFeedbackResponse(BaseModel):
+    toast_emoji: str
+    headline: str
+    message: str

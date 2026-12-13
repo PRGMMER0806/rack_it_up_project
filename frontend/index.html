@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vidhatri // Adaptive Edutainment OTT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    id="dynamic-google-fonts"
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Dynamic Ambient Visual Pattern Layer (preserves base palette, transforms texture) -->
+  <div id="theme-ambient-bg" class="theme-ambient-bg"></div>
+
+  <!-- Invariant OTT Shell -->
+  <div id="app-shell" class="app-shell" data-frame="frame-default">
+    <!-- Top OTT Navigation Bar -->
+    <header class="ott-navbar">
+      <div class="nav-left">
+        <div class="brand-lockup" id="brand-lockup">
+          <span class="brand-emoji" id="ui-brand-emoji">✨</span>
+          <div>
+            <div class="brand-title" id="ui-brand-title">AETHER LEARN</div>
+            <div class="brand-subtitle" id="ui-brand-subtitle">Adaptive Edutainment Stream</div>
+          </div>
+        </div>
+        <nav class="nav-links" aria-label="Main Navigation">
+          <button class="nav-btn active" data-filter="all">
+            <span id="ui-nav-home-emoji">🏠</span>
+            <span id="ui-nav-home">Home</span>
+          </button>
+          <button class="nav-btn" data-filter="articles">
+            <span id="ui-nav-library-emoji">📚</span>
+            <span id="ui-nav-library">Catalog</span>
+          </button>
+          <button class="nav-btn" data-filter="labs">
+            <span id="ui-nav-missions-emoji">🎯</span>
+            <span id="ui-nav-missions">Track</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="nav-right">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="ui-search-input"
+            placeholder="Search briefings, concepts, modules..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="status-pill" id="ui-status-pill">
+          <span id="ui-status-emoji">🟢</span>
+          <span id="ui-status-text">Online</span>
+        </div>
+        <button class="ghost-btn" id="btn-inspector" title="Inspect Backend AI Agent JSON">
+          <span>🧠</span>
+          <span>Agent Inspector</span>
+        </button>
+        <button class="accent-outline-btn" id="btn-recalibrate">
+          <span id="ui-nav-recalibrate-emoji">🔄</span>
+          <span id="ui-nav-recalibrate">New Chat</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Active Theme Banner Strip -->
+    <div id="theme-ribbon" class="theme-ribbon hidden">
+      <div class="theme-ribbon-inner">
+        <span class="ribbon-pill" id="ribbon-theme-name">Theme Active</span>
+        <span class="ribbon-meta" id="ribbon-meta">Adapted dynamically by Backend AI Agent</span>
+      </div>
+    </div>
+
+    <!-- Main OTT Content Area -->
+    <main class="ott-main" id="ott-main">
+      <!-- Hero Feature Banner with Dynamic Crest Emblem -->
+      <section class="hero-banner" id="hero-banner">
+        <img id="hero-image" class="hero-backdrop" src="/api/art?title=Welcome+to+Adaptive+Learning&interest=Discovery&subject=Edutainment&fmt=video" alt="Featured Backdrop" />
+        <div class="hero-scrim"></div>
+        <div class="hero-inner-grid">
+          <div class="hero-content">
+            <div class="hero-eyebrow" id="ui-hero-eyebrow">FEATURED LEARNING PATH</div>
+            <h1 class="hero-title" id="ui-hero-title">Your World. Your Way of Learning.</h1>
+            <p class="hero-hook" id="ui-hero-hook">
+              Chat naturally with Kai—our AI companion—to transform every concept, visual crest, typography, and module around what excites you.
+            </p>
+            <div class="hero-actions">
+              <button class="primary-cta" id="btn-hero-primary">
+                <span id="ui-hero-cta-emoji">🎬</span>
+                <span id="ui-hero-primary-cta">Start Watching</span>
+              </button>
+              <button class="secondary-cta" id="btn-hero-secondary">
+                <span id="ui-hero-sec-emoji">📄</span>
+                <span id="ui-hero-secondary-cta">Read Briefing</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-emblem-panel hidden" id="hero-emblem-panel">
+            <img id="hero-emblem-img" class="hero-emblem-img" src="/api/emblem?motif=generic&label=ACE" alt="Theme Emblem" />
+            <div class="hero-emblem-meta">
+              <div class="emblem-role" id="ui-emblem-role">AI Companion</div>
+              <div class="emblem-mood" id="ui-emblem-mood">Mood: Curious</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OTT Shelves Container -->
+      <section id="shelves-container" class="shelves-container">
+        <div class="empty-placeholder">
+          <p id="ui-empty-msg">Waiting for your AI onboarding conversation to personalize your OTT catalog...</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ott-footer">
+      <span id="ui-footer-tagline">Personalized by Backend AI Agent · Free APIs Only</span>
+      <span id="ui-provider-badge" class="provider-badge">Provider: Initializing...</span>
+    </footer>
+  </div>
+
+  <!-- Onboarding Overlay: Mode Selection + Natural Friend Conversation -->
+  <div id="onboarding-overlay" class="overlay-backdrop">
+    <div class="onboarding-card">
+      <!-- Step A: Mode Selection Dialog -->
+      <div id="mode-select-view" class="mode-select-view">
+        <div class="dialog-badge">AI PERSONALIZATION ENGINE</div>
+        <h2 class="dialog-title">How would you like to chat?</h2>
+        <p class="dialog-desc">
+          Have a relaxed, friend-to-friend conversation with <strong>Kai</strong>—our AI companion. Talk about anything you love; Kai listens to your vibe and won't rush you.
+        </p>
+        <div class="mode-grid">
+          <button class="mode-option-card" id="choose-text-mode">
+            <div class="mode-icon">💬</div>
+            <div class="mode-name">Text Conversation</div>
+            <div class="mode-sub">Natural chat back-and-forth at your own pace</div>
+          </button>
+          <button class="mode-option-card" id="choose-voice-mode">
+            <div class="mode-icon">🎙️</div>
+            <div class="mode-name">Voice Conversation</div>
+            <div class="mode-sub">Talk aloud &amp; hear Kai speak back naturally</div>
+          </button>
+        </div>
+        <div class="dialog-foot-note">
+          Uses 100% free APIs &amp; browser Web Speech · Switch anytime
+        </div>
+      </div>
+
+      <!-- Step B: Active Conversation View (Text or Voice) -->
+      <div id="conversation-view" class="conversation-view hidden">
+        <div class="conv-header">
+          <div class="conv-agent-id">
+            <div class="agent-avatar">K</div>
+            <div>
+              <div class="conv-agent-name">Kai · AI Companion</div>
+              <div class="conv-mode-label" id="conv-mode-label">Text Mode</div>
+            </div>
+          </div>
+          <div class="conv-header-actions">
+            <span id="conv-vibe-pill" class="vibe-pill">Mood: Getting to know you</span>
+            <button class="launch-ready-btn hidden" id="btn-launch-now" title="Ready anytime — keep chatting or launch your world">
+              ✨ Launch My World
+            </button>
+            <button class="mini-btn" id="btn-switch-mode" title="Switch between Text and Voice">Switch Mode</button>
+            <button class="mini-btn" id="btn-back-mode">Restart</button>
+          </div>
+        </div>
+
+        <!-- Voice Visualizer Bar -->
+        <div id="voice-stage" class="voice-stage hidden">
+          <button id="btn-mic-toggle" class="mic-orb" type="button" title="Click to Speak">
+            <span class="mic-orb-ring"></span>
+            <span class="mic-orb-icon">🎙️</span>
+          </button>
+          <div class="voice-status-text" id="voice-status-text">Tap the mic and start talking naturally...</div>
+          <label class="tts-toggle">
+            <input type="checkbox" id="chk-tts" checked />
+            <span>Speak Kai's replies</span>
+          </label>
+        </div>
+
+        <!-- Chat Transcript -->
+        <div id="chat-messages" class="chat-messages"></div>
+
+        <!-- Input Bar -->
+        <form id="chat-form" class="chat-input-bar">
+          <input
+            type="text"
+            id="chat-input"
+            placeholder="Chat naturally with Kai..."
+            autocomplete="off"
+          />
+          <button type="submit" id="chat-send-btn" class="send-btn">Send</button>
+        </form>
+      </div>
+
+      <!-- Step C: Synthesizing Theme Loading Screen -->
+      <div id="synthesizing-view" class="synthesizing-view hidden">
+        <div class="pulse-ring"></div>
+        <h3 id="synth-title">Rewiring your learning universe...</h3>
+        <p id="synth-subtitle">
+          Backend AI Agent is crafting your visual emblem, typography, ambient HUD, imagery, and reframed OTT modules.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Placeholder OTT Video / Article Modal -->
+  <div id="item-modal" class="overlay-backdrop hidden">
+    <div class="modal-card">
+      <button class="modal-close" id="btn-modal-close" aria-label="Close">✕</button>
+      <div class="modal-media-wrap">
+        <img id="modal-image" class="modal-image" src="" alt="Module preview" />
+        <div class="modal-media-overlay" id="modal-player-badge">
+          <span id="modal-format-emoji">🎬</span>
+          <span id="modal-format-label">PLACEHOLDER STREAM</span>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta-row">
+          <span class="meta-chip" id="modal-concept-tag">Concept</span>
+          <span class="meta-chip subtle" id="modal-duration">10 min</span>
+          <span class="meta-chip subtle" id="modal-difficulty">Undergraduate</span>
+        </div>
+        <h2 class="modal-title" id="modal-title">Module Title</h2>
+        <p class="modal-hook" id="modal-hook"></p>
+
+        <!-- Dynamic Visual Concept Blueprint Diagram -->
+        <div class="modal-blueprint-wrap">
+          <img id="modal-blueprint-img" class="modal-blueprint-img" src="" alt="Concept Mental Model Blueprint" />
+        </div>
+
+        <div class="modal-divider"></div>
+        <div class="modal-content-text" id="modal-content-text"></div>
+        <div class="modal-takeaways">
+          <h4>Key Takeaways</h4>
+          <ul id="modal-takeaways-list"></ul>
+        </div>
+        <div class="modal-actions">
+          <button class="primary-cta" id="btn-modal-start">
+            <span id="modal-start-emoji">▶️</span>
+            <span id="ui-modal-start-btn">Play Module</span>
+          </button>
+          <button class="secondary-cta" id="btn-modal-complete">
+            <span id="modal-complete-emoji">✅</span>
+            <span id="ui-modal-complete-btn">Mark Complete</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Architect AI Agent Inspector Drawer -->
+  <aside id="inspector-drawer" class="inspector-drawer hidden">
+    <div class="inspector-header">
+      <h3>🧠 Backend AI Agent Inspector</h3>
+      <button class="mini-btn" id="btn-close-inspector">Close</button>
+    </div>
+    <div class="inspector-section">
+      <h4>Inferred Learner Profile &amp; Mood</h4>
+      <pre id="inspector-profile-json">{}</pre>
+    </div>
+    <div class="inspector-section">
+      <h4>Generated Theme Manifest</h4>
+      <pre id="inspector-theme-json">{}</pre>
+    </div>
+  </aside>
+
+  <section id="journey-overlay" class="journey-overlay hidden" role="dialog" aria-modal="true" aria-label="Aetheria learning mission">
+    <div class="journey-window">
+      <header><div><strong>AETHERIA</strong><span>YOUR LEARNING JOURNEY</span></div><button id="journey-close" type="button" aria-label="Close game">Close journey ✕</button></header>
+      <iframe id="journey-frame" title="Aetheria game" src="about:blank" allow="fullscreen" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/static/voice.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

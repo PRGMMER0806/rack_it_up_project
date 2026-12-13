@@ -1,0 +1,13 @@
+**/__pycache__/
+**/.pytest_cache/
+**/.cache/
+**/.local-config/
+**/.wrangler/
+**/node_modules/
+**/dist/
+**/.venv/
+**/venv/
+**/.env
+**/.env.*
+!**/.env.example
+*.log

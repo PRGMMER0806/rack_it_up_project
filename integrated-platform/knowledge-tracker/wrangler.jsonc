@@ -19,7 +19,7 @@
     "run_worker_first": true
   },
   "vars": {
-    "APP_NAME": "LuminaGraph",
+    "APP_NAME": "Vidya Vinodah",
     "TUTOR_PROVIDER": "auto",
     "DEFAULT_AI_MODEL": "gemini-2.5-flash"
   },
@@ -27,14 +27,14 @@
     {
       "binding": "DB",
       "database_name": "luminagraph-db",
-      "database_id": "7a97bbc6-319a-4d49-9566-42ed5b0463ab",
+      "database_id": "fb5d3861-92ec-4d2d-85c2-7dc1676f4c4d",
       "migrations_dir": "migrations"
     }
   ],
   "kv_namespaces": [
     {
       "binding": "TUTOR_CACHE",
-      "id": "4e74e604b1b84c63be00babe0a26836e"
+      "id": "b80745076df4472fa6e080b006cf4b62"
     }
   ],
   "triggers": {

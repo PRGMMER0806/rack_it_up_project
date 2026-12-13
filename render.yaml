@@ -12,7 +12,7 @@ services:
       - key: RESOURCE_MANAGEMENT_URL
         value: http://127.0.0.1:8001
       - key: KNOWLEDGE_TRACKER_URL
-        sync: false
+        value: https://luminagraph.vidya-vinodah.workers.dev
       - key: GEMINI_API_KEY
         sync: false
       - key: YOUTUBE_API_KEY
